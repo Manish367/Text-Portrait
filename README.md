@@ -114,6 +114,4 @@ Use a recent version of Chrome, Edge, Firefox, or Safari. The app relies on brow
 - **The page looks unstyled:** Confirm `styles.css` is beside `index.html` and the link filename matches exactly (including letter case).
 - **The controls work but the app does not load on Vercel:** Confirm `index.html`, `styles.css`, and `app.js` are committed at the repository root and that Vercel is configured as a static project with no framework build command.
 
-## License
 
-No license has been specified yet. Add a `LICENSE` file before describing the project as open source or granting reuse permissions.
