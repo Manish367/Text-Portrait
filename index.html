@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Turn your favorite photos into colorful, interactive text portraits.">
+  <title>Text Portrait Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Text Portrait Studio home">
+        <span class="brand-mark" aria-hidden="true">T<span>✳</span></span>
+        <span>TEXT<span class="brand-light">PORTRAIT</span></span>
+      </a>
+      <span class="privacy-note"><span class="status-dot"></span> Your photos stay on this device</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> A little art, made of letters</p>
+      <h1 id="page-title">Your photo,<br class="mobile-break"> <span>reimagined.</span></h1>
+      <p class="intro-copy">Turn a favorite face into a living, colorful text portrait.</p>
+    </section>
+
+    <section class="studio" aria-label="Text portrait editor">
+      <div class="toolbar">
+        <div class="toolbar-main">
+          <label class="upload-button" for="file">
+            <span aria-hidden="true">＋</span> Choose a photo
+            <input id="file" type="file" accept="image/*">
+          </label>
+          <span id="file-name" class="file-name">Try the sample portrait</span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="select-control" for="scene">
+            <span class="control-caption">Atmosphere</span>
+            <select id="scene" aria-label="Background animation">
+              <option value="stars">✦ Starlight</option>
+              <option value="snow">❄ Snowfall</option>
+              <option value="leaves">❧ Spring leaves</option>
+              <option value="rain">⌁ Soft rain</option>
+              <option value="off">○ Still</option>
+            </select>
+          </label>
+          <button id="save" class="save-button" type="button"><span aria-hidden="true">↓</span> Export portrait</button>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Portrait settings">
+        <label class="range-control" for="size">
+          <span class="control-label"><span>Detail</span><output id="size-value">5 px</output></span>
+          <input id="size" type="range" min="4" max="13" value="5">
+        </label>
+        <label class="range-control" for="rad">
+          <span class="control-label"><span>Glow radius</span><output id="rad-value">68 px</output></span>
+          <input id="rad" type="range" min="24" max="170" value="68">
+        </label>
+        <label class="range-control" for="sct">
+          <span class="control-label"><span>Letter drift</span><output id="sct-value">0.8</output></span>
+          <input id="sct" type="range" min="0" max="2.5" step="0.1" value="0.8">
+        </label>
+        <div class="style-controls">
+          <button id="bin" class="toggle-button" type="button" aria-pressed="false">01 <span>Binary</span></button>
+          <button id="mono" class="toggle-button" type="button" aria-pressed="false">◐ <span>Mono</span></button>
+        </div>
+      </div>
+
+      <div class="portrait-frame">
+        <div class="frame-topline"><span><i></i> PORTRAIT CANVAS</span><span id="canvas-size">READY TO CREATE</span></div>
+        <div class="canvas-wrap">
+          <canvas id="portrait" aria-label="Interactive text portrait. Move or touch over it to reveal a glow effect."></canvas>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <strong>Your portrait is taking shape</strong>
+            <span>Choose an image to get started</span>
+          </div>
+        </div>
+        <div class="frame-footer"><span>Move your pointer over the portrait to bring it to life</span><span>TEXT ART · 01</span></div>
+      </div>
+      <p class="mobile-hint">Tip: drag your finger over the portrait to reveal the glow.</p>
+    </section>
+    <footer class="footer"><span>Made for the faces you love.</span><span>TEXT PORTRAIT STUDIO <b>✳</b></span></footer>
+  </main>
+
+  <div id="preview" class="preview" role="dialog" aria-modal="true" aria-labelledby="preview-title" hidden>
+    <div class="preview-card">
+      <button id="close" class="preview-close" type="button" aria-label="Close preview">×</button>
+      <p class="eyebrow"><span></span> Ready to keep</p>
+      <h2 id="preview-title">Your portrait.</h2>
+      <img id="snap" alt="Export preview of your text portrait">
+      <a id="download" class="upload-button download-link" download="text-portrait.png">↓ Download PNG</a>
+    </div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
